@@ -42,7 +42,7 @@ assets/event_DD_MM/        fotky z akce (export pro sítě 1080×1350), náhledy
 ## Odběr pozvánek
 
 Formulář `#odber` (jméno, e-mail, nepovinně telefon a témata) posílá na
-`odber.php`. Kontakt jde do pracovní tabulky jako akce `odber_pozvanek`
+`odber.php`. Kontakt jde do pracovní tabulky na samostatný list „Odběr pozvánek“ (akce `odber_pozvanek`)
 (Apps Script `apps-script/eventy-leady.gs` + notifikace). Když je v
 `ecomail-config.php` vyplněný `ECOMAIL_EVENT_LIST_ID`, uloží se navíc vždy
 do Ecomailu se štítkem `odber-pozvanek` (+ `zajem-…`) – z něj se pak dá

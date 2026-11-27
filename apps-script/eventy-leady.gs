@@ -13,6 +13,7 @@
  *  - Akci pozná podle event_id: web ho posílá vždy, do Meta formuláře přidat
  *    skryté pole event_id (např. renta_11_2026). Bez něj vezme název formuláře.
  *  - V pracovní tabulce se nic nepřepisuje, jen přidávají řádky.
+ *  - Akce ve VLASTNI_LISTY (např. odběr pozvánek) jdou na vlastní list.
  *
  * Nová akce: přidat řádek do AKCE níže (event_id → název do tabulky a e-mailu).
  *
@@ -26,6 +27,11 @@
 const ZDROJ_LIST = '';            // list, kam zapisuje Meta ('' = všechny listy se sloupcem „id")
 const CIL_TABULKA_ID = '17GmYT-6VjH4h8K5ed1doZpvoUbAVNCFS3tPcABGsJjU'; // pracovní tabulka
 const PRACOVNI_LIST = '';         // list v pracovní tabulce ('' = první list)
+// Akce, které mají v pracovní tabulce vlastní list (event_id → název listu).
+// List se při prvním leadu založí sám, se stejnou hlavičkou jako hlavní list.
+const VLASTNI_LISTY = {
+  odber_pozvanek: 'Odběr pozvánek',
+};
 const EMAILY = 'DOPLNIT';         // komu posílat notifikace, víc adres oddělte čárkou — nechat ze stávajícího skriptu
 const WEB_TOKEN = 'DOPLNIT';      // stejné jako EVENT_SHEET_TOKEN na serveru — nechat ze stávajícího skriptu
 // =======================
@@ -185,7 +191,8 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const cil = pracovniList_();
+    const idAkce = String(d.event_id || '').trim().toLowerCase();
+    const cil = pracovniList_(VLASTNI_LISTY[idAkce]);
     kontrolaHlavicky_(cil);
     const kampan = d.kampan ? ' / ' + d.kampan : '';
     const radek = [
@@ -231,10 +238,11 @@ function kontrolaHlavicky_(sh) {
   }
 }
 
-function pracovniList_() {
+function pracovniList_(nazev) {
   const ss = cilTabulka_();
-  let sh = PRACOVNI_LIST ? ss.getSheetByName(PRACOVNI_LIST) : ss.getSheets()[0];
-  if (!sh) sh = ss.insertSheet(PRACOVNI_LIST);
+  const jmeno = nazev || PRACOVNI_LIST;
+  let sh = jmeno ? ss.getSheetByName(jmeno) : ss.getSheets()[0];
+  if (!sh) sh = ss.insertSheet(jmeno);
   if (sh.getLastRow() > 0) return sh; // už připravený (nebo v něm něco je) — nesaháme
 
   sh.getRange(1, 1, 1, HLAVICKA.length).setValues([HLAVICKA])
