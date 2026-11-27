@@ -218,3 +218,55 @@ h1, h2, h3 { font-family: var(--serif); font-style: italic; font-weight: 400; ma
 .partner-card.text { height: auto; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; padding: 24px 26px; border-top: 3px solid var(--red); }
 .partner-name { font-family: var(--serif); font-style: italic; font-size: 20px; }
 .partner-card.text p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--grey-1); }
+
+/* Proběhlá akce, ke které ještě nejsou fotky (není odkaz) */
+.past-card.is-pending:hover { border-color: var(--line); box-shadow: none; }
+.past-card.is-pending:hover .past-name { color: var(--ink); }
+.past-card.is-pending:hover .past-cover img { transform: none; }
+.past-cta.muted { color: var(--grey-2); font-weight: 600; }
+
+/* Odběr pozvánek – výrazný červený pruh s formulářem */
+.signup { background: var(--red); color: #fff; scroll-margin-top: 80px; position: relative; overflow: hidden; }
+.signup::before { content: ""; position: absolute; right: -180px; top: -220px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14); pointer-events: none; }
+.signup::after { content: ""; position: absolute; right: -60px; top: -100px; width: 320px; height: 320px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.10); pointer-events: none; }
+.signup-inner { position: relative; z-index: 1; padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(56px, 8vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(36px, 6vw, 80px); align-items: center; }
+.signup-copy { display: flex; flex-direction: column; gap: 18px; }
+.signup-copy .eyebrow { color: rgba(255,255,255,0.8); }
+.signup-copy h2 { color: #fff; font-size: clamp(32px, 4.4vw, 46px); line-height: 1.12; }
+.signup-copy p { margin: 0; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.92); max-width: 500px; }
+.signup-points { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.signup-points li { position: relative; padding-left: 30px; font-size: 16px; font-weight: 600; }
+.signup-points li::before { content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D82034' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+.signup-card { background: #fff; color: var(--ink); padding: clamp(24px, 4vw, 40px); border-radius: 2px; box-shadow: 0 24px 60px rgba(80, 0, 10, 0.28); }
+.signup-form { display: flex; flex-direction: column; gap: 16px; }
+.signup-card-title { font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.25; }
+.field { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field label, .field legend { font-size: 14px; font-weight: 600; color: var(--ink); padding: 0; }
+.optional { font-weight: 400; color: var(--grey-2); margin-left: 4px; }
+.field input { font-family: var(--sans); font-size: 16px; color: var(--ink); padding: 12px 14px; min-height: 48px; border: 1px solid var(--line-strong); border-radius: 2px; background: #fff; transition: border-color 150ms, box-shadow 150ms; width: 100%; }
+.field input::placeholder { color: var(--grey-3); }
+.field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(216, 32, 52, 0.12); }
+.field input.invalid { border-color: var(--red); }
+.topics legend { margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--grey-1); transition: border-color 150ms, background 150ms, color 150ms; user-select: none; }
+.chip:hover span { border-color: var(--red); }
+.chip input:checked + span { border-color: var(--red); background: var(--red-tint); color: var(--red); }
+.chip input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.consent { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.consent input { margin-top: 3px; accent-color: var(--red); width: 16px; height: 16px; flex: none; }
+.consent span { font-size: 13px; line-height: 1.5; color: var(--grey-1); }
+.form-error { margin: 0; font-size: 14px; color: var(--red); font-weight: 600; }
+.form-error:empty { display: none; }
+.btn-block { width: 100%; justify-content: center; }
+.btn-primary:disabled { opacity: 0.7; cursor: wait; }
+.signup-done { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; outline: none; }
+.signup-done[hidden] { display: none; }
+.signup-done p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--grey-1); }
+.signup-form[hidden] { display: none; }
+.empty-visual { flex: 0 0 auto; width: 168px; height: auto; border: 1px solid var(--red-line); background: #fff; }
+@media (max-width: 600px) { .empty-visual { width: 100%; max-width: 320px; } }

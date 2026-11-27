@@ -34,6 +34,7 @@ const WEB_TOKEN = 'DOPLNIT';      // stejné jako EVENT_SHEET_TOKEN na serveru �
 const AKCE = {
   nemovitosti_10_2026: 'Od nájmu k výnosu · 13. 10. 2026',
   renta_11_2026: 'Švýcarská renta a daňové úlevy · 26. 11. 2026',
+  odber_pozvanek: 'Odběr pozvánek na akce (web /eventy/)',
 };
 
 const HLAVICKA = [
@@ -317,7 +318,7 @@ function posliEmail_(r) {
       '<p style="margin:0 0 12px">Nová registrace na akci <b>' + akce + '</b>.</p>' +
       '<table style="border-collapse:collapse">' +
       radek('Jméno', jmeno) +
-      radek('Telefon', '<a href="tel:' + tel + '">' + telefon + '</a>') +
+      radek('Telefon', telefon ? '<a href="tel:' + tel + '">' + telefon + '</a>' : '') +
       radek('E-mail', email) +
       radek('Situace', situace) +
       radek('Zajímá ho', zajem) +

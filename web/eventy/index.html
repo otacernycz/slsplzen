@@ -54,7 +54,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <nav class="header-nav" aria-label="Hlavní navigace">
       <a class="header-link hide-sm" href="#nadchazejici">Nadcházející</a>
       <a class="header-link hide-sm" href="#probehle">Fotogalerie</a>
-      <a class="header-link cta" href="#sledovat">Nezmeškat pozvánku</a>
+      <a class="header-link cta" href="#odber">Chci pozvánku</a>
     </nav>
   </header>
 </div>
@@ -68,7 +68,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <h1 class="hero-anim d1">Odpoledne, ze kterých odcházíte chytřejší</h1>
       <p class="lead hero-anim d2">Pořádáme vzdělávací odpoledne a setkání o penězích, nemovitostech a investicích. Prakticky, srozumitelně a s prostorem pro vaše otázky.</p>
       <div class="hero-cta-row hero-anim d3">
-        <a class="btn-primary" href="#nadchazejici">Nadcházející akce</a>
+        <a class="btn-primary" href="#odber">Chci pozvánku na další akci</a>
         <a class="text-link" href="#probehle">Fotky z proběhlých</a>
       </div>
     </div>
@@ -82,43 +82,92 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="section-head">
     <span class="eyebrow">Pozvánky</span>
     <h2>Nadcházející akce</h2>
-    <p>Kapacita bývá omezená, místa se obvykle zaplní během pár dní.</p>
+    <p>Vzdělávací odpoledne a klientské podvečery v Plzni. Kapacita bývá omezená.</p>
   </div>
 
   <!--
-    Jedna akce = jeden <a class="event">. Nejbližší nahoru.
+    Jedna akce = jeden <a class="event"> uvnitř <div class="events">. Nejbližší nahoru.
     Odkaz míří na registrační stránku akce (šablona v templates/akce/).
-    Když nic nechystáme, smazat .events a odkomentovat .empty níže.
+    Vzor:
+    <div class="events">
+      <a class="event" href="/<slozka-akce>/?utm_source=eventy" data-event-id="<event_id>">
+        <div class="event-date" aria-hidden="true"><span class="event-day">26</span><span class="event-month">listopad</span></div>
+        <div class="event-body">
+          <span class="eyebrow red">Klientský podvečer · na pozvání</span>
+          <span class="event-name">Název akce</span>
+          <span class="event-desc">Jedna věta o tom, co si lidé odnesou.</span>
+          <span class="event-meta"><span>Čtvrtek 26. 11. 2026</span><span>Plzeň</span></span>
+        </div>
+        <span class="event-cta">Registrovat se →</span>
+      </a>
+    </div>
+    Když nic nechystáme, zůstává .empty níže.
   -->
-  <div class="events">
-    <a class="event" href="/renta_11_2026/?utm_source=eventy" data-event-id="renta_11_2026">
-      <div class="event-date" aria-hidden="true">
-        <span class="event-day">26</span>
-        <span class="event-month">listopad</span>
-      </div>
-      <div class="event-body">
-        <span class="eyebrow red">Klientský podvečer · na pozvání</span>
-        <span class="event-name">Švýcarská renta a daňové úlevy při investování</span>
-        <span class="event-desc">Jak efektivně tvořit rentu, co se mění v penzích v roce 2027 a jak ještě letos využít daňové úlevy.</span>
-        <span class="event-meta">
-          <span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D82034" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Čtvrtek 26. 11. 2026</span>
-          <span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D82034" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Plzeň · místo sdělíme pozvaným</span>
-          <span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D82034" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Omezená kapacita</span>
-        </span>
-      </div>
-      <span class="event-cta">Registrovat se →</span>
-    </a>
-  </div>
-
-  <!--
   <div class="empty">
+    <img class="empty-visual" src="assets/img/pozvanka-kalendar.jpg" width="520" height="394" alt="Ilustrace: obálka s červenou pečetí, telefon s novou zprávou a šálek kávy" loading="lazy">
     <div class="empty-body">
       <span class="empty-title">Další akci právě chystáme</span>
-      <p>Termín a téma oznámíme nejdřív na sítích. Sledujte nás, ať vám pozvánka neuteče.</p>
+      <p>Termín a téma brzy oznámíme. Nechte nám kontakt a pozvánku vám pošleme e-mailem, jakmile otevřeme registraci.</p>
     </div>
-    <a class="btn-primary" href="#sledovat">Sledovat novinky</a>
+    <a class="btn-primary" href="#odber">Chci pozvánku</a>
   </div>
-  -->
+</section>
+
+<section id="odber" class="signup" aria-labelledby="odber-title">
+  <div class="container signup-inner">
+    <div class="signup-copy">
+      <span class="eyebrow">Pozvánky e-mailem</span>
+      <h2 id="odber-title">Chcete být u toho příště?</h2>
+      <p>Nechte nám kontakt a jakmile otevřeme registraci na další akci, pošleme vám pozvánku. Místa se obvykle rozeberou během pár dní, takže budete mezi prvními.</p>
+      <ul class="signup-points">
+        <li>Jen pozvánky na naše akce v Plzni</li>
+        <li>Téma a termín se dozvíte jako první</li>
+        <li>Souhlas můžete kdykoliv odvolat</li>
+      </ul>
+    </div>
+
+    <div class="signup-card">
+      <form id="odber-form" class="signup-form" action="odber.php" method="post" novalidate>
+        <span class="signup-card-title">Pošlete mi pozvánku</span>
+        <div class="field">
+          <label for="o-name">Jméno a příjmení</label>
+          <input type="text" id="o-name" name="name" autocomplete="name" placeholder="Jana Nováková" required>
+        </div>
+        <div class="field">
+          <label for="o-email">E-mail</label>
+          <input type="email" id="o-email" name="email" autocomplete="email" inputmode="email" placeholder="jana.novakova@email.cz" required>
+        </div>
+        <div class="field">
+          <label for="o-phone">Telefon <span class="optional">nepovinné</span></label>
+          <input type="tel" id="o-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="777 123 456">
+        </div>
+        <fieldset class="field topics">
+          <legend>Co vás zajímá nejvíc? <span class="optional">nepovinné</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="zajmy" value="Investice"><span>Investice</span></label>
+            <label class="chip"><input type="checkbox" name="zajmy" value="Renta a penze"><span>Renta a penze</span></label>
+            <label class="chip"><input type="checkbox" name="zajmy" value="Nemovitosti a hypotéky"><span>Nemovitosti a hypotéky</span></label>
+            <label class="chip"><input type="checkbox" name="zajmy" value="Zajištění rodiny"><span>Zajištění rodiny</span></label>
+            <label class="chip"><input type="checkbox" name="zajmy" value="Finanční plán"><span>Finanční plán</span></label>
+            <label class="chip"><input type="checkbox" name="zajmy" value="Předání majetku"><span>Předání majetku</span></label>
+          </div>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label for="o-web">Web</label><input type="text" id="o-web" name="web" tabindex="-1" autocomplete="off"></div>
+        <label class="consent">
+          <input type="checkbox" id="o-consent" name="consent" value="1">
+          <span>Souhlasím se zpracováním osobních údajů společností Swiss Life Select a. s. za účelem zasílání pozvánek na akce, případně i telefonického kontaktu, pokud vyplním telefon. Souhlas mohu kdykoliv odvolat.</span>
+        </label>
+        <p class="form-error" id="odber-error" role="alert"></p>
+        <button type="submit" class="btn-primary btn-block" id="odber-submit">Chci dostávat pozvánky</button>
+      </form>
+      <div class="signup-done" id="odber-done" hidden tabindex="-1">
+        <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#D82034" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+        <span class="signup-card-title">Hotovo, jste na seznamu</span>
+        <p>Jakmile otevřeme registraci na další akci, pošleme vám pozvánku e-mailem. Mezitím se můžete podívat na fotky z těch proběhlých.</p>
+        <a class="text-link" href="#probehle">Fotogalerie</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="probehle" class="section-wash">
@@ -131,6 +180,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <!-- Jedna akce = jedna .past-card, odkaz na detail s galerií (vzor: nemovitosti-10-2026.html). -->
     <div class="past">
+      <!-- Akce bez galerie: <div class="past-card is-pending">. Až budou fotky, udělat detail podle nemovitosti-10-2026.html a změnit na <a class="past-card" href="…">. -->
+      <div class="past-card is-pending">
+        <div class="past-cover">
+          <img src="assets/img/renta-11-2026-cover.jpg" width="800" height="605" alt="Ilustrace: manželé u kuchyňského stolu plánují rentu na tabletu" loading="lazy">
+        </div>
+        <div class="past-body">
+          <span class="eyebrow">26. listopadu 2026 · Plzeň</span>
+          <span class="past-name">Švýcarská renta a daňové úlevy při investování</span>
+          <p class="past-desc">Klientský podvečer o tvorbě renty, změnách v penzích pro rok 2027 a daňových úlevách, které jde využít ještě letos.</p>
+          <span class="past-cta muted">Fotky brzy přidáme</span>
+        </div>
+      </div>
       <a class="past-card" href="nemovitosti-10-2026.html">
         <div class="past-cover">
           <img src="assets/event_13_10/nahled/sls_event_some_9.jpg" width="560" height="700" alt="Panel řečníků na akci Od nájmu k výnosu" loading="lazy">
@@ -159,9 +220,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <section id="sledovat" class="container section follow">
   <div class="follow-copy">
-    <span class="eyebrow">Nezmeškat pozvánku</span>
-    <h2>Pozvánky posíláme nejdřív na sítích</h2>
-    <p>Termín a téma další akce oznámíme na Instagramu, Facebooku a LinkedInu dřív, než je tady. Sledujte nás a budete mezi prvními, kdo se může přihlásit.</p>
+    <span class="eyebrow">Sledujte nás</span>
+    <h2>Mezi akcemi na sítích</h2>
+    <p>Fotky z akcí, pozvánky a krátké tipy k penězům a nemovitostem sdílíme na Instagramu, Facebooku a LinkedInu.</p>
   </div>
   <div class="social-list">
     <a class="social-link" href="https://www.instagram.com/slsplzen/" target="_blank" rel="noopener">
@@ -228,5 +289,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 <script src="assets/cookies.js"></script>
+<script src="assets/odber.js"></script>
 </body>
 </html>
