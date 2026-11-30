@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.investicniminikurz.cz/eventy/renta-11-2026.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.investicniminikurz.cz/eventy/nemovitosti-10-2026.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
