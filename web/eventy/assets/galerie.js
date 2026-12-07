@@ -15,14 +15,13 @@
   dlg.setAttribute('aria-label', 'Fotogalerie');
   dlg.innerHTML =
     '<span class="lb-count"></span>' +
-    '<figure class="lb-figure"><img alt=""><figcaption class="lb-caption"></figcaption></figure>' +
+    '<figure class="lb-figure"><img alt=""></figure>' +
     '<button type="button" class="lb-btn lb-prev" aria-label="Předchozí fotka">' + arrow('m15 18-6-6 6-6') + '</button>' +
     '<button type="button" class="lb-btn lb-next" aria-label="Další fotka">' + arrow('m9 18 6-6-6-6') + '</button>' +
     '<button type="button" class="lb-btn lb-close" aria-label="Zavřít">' + arrow('M18 6 6 18M6 6l12 12') + '</button>';
   document.body.appendChild(dlg);
 
   var img = dlg.querySelector('img');
-  var caption = dlg.querySelector('.lb-caption');
   var count = dlg.querySelector('.lb-count');
   var current = 0;
 
@@ -30,10 +29,9 @@
     current = (i + items.length) % items.length;
     var a = items[current];
     var thumb = a.querySelector('img');
-    var text = a.getAttribute('data-caption') || (thumb ? thumb.alt : '');
     img.src = a.href;
-    img.alt = text;
-    caption.textContent = text;
+    // Bez viditelného popisku; alt zůstává jen pro čtečky obrazovky.
+    img.alt = thumb ? thumb.alt : '';
     count.textContent = (current + 1) + ' / ' + items.length;
     // Přednačíst sousední fotky, ať listování necuká.
     [current + 1, current - 1].forEach(function (j) {

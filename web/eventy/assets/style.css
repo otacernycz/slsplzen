@@ -159,9 +159,8 @@ h1, h2, h3 { font-family: var(--serif); font-style: italic; font-weight: 400; ma
 .lightbox { padding: 0; border: 0; max-width: none; max-height: none; width: 100vw; height: 100vh; height: 100dvh; background: rgba(20,20,20,0.94); color: #fff; }
 .lightbox::backdrop { background: rgba(20,20,20,0.94); }
 .lightbox[open] { display: flex; align-items: center; justify-content: center; }
-.lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: calc(100vw - 32px); }
+.lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: calc(100vw - 32px); }
 .lb-figure img { max-width: min(100%, 1400px); max-height: calc(100dvh - 140px); width: auto; height: auto; object-fit: contain; }
-.lb-caption { font-size: 14px; color: rgba(255,255,255,0.75); text-align: center; }
 .lb-btn { position: absolute; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; transition: background 150ms, border-color 150ms; }
 .lb-btn:hover { background: var(--red); border-color: var(--red); }
 .lb-close { top: 16px; right: 16px; }
