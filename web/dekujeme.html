@@ -34,83 +34,84 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-MW3Z5PJH');</script>
 <!-- End Google Tag Manager -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-@font-face { font-family: 'Libre Baskerville'; font-style: normal; font-weight: 400; src: url('fonts/LibreBaskerville-Regular.ttf') format('truetype'); }
-@font-face { font-family: 'Libre Baskerville'; font-style: italic; font-weight: 400; src: url('fonts/LibreBaskerville-Italic.ttf') format('truetype'); }
-@font-face { font-family: 'Libre Baskerville'; font-style: normal; font-weight: 700; src: url('fonts/LibreBaskerville-Bold.ttf') format('truetype'); }
-
-:root {
-  --red: #D82034;
-  --red-dark: #C11C2E;
-  --ink: #333333;
-  --grey-1: #666666;
-  --grey-2: #808080;
-  --line: #E5E5E5;
-  --wash: #F5F5F5;
-  --serif: 'Libre Baskerville', Georgia, serif;
-  --sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-* { box-sizing: border-box; }
-body { margin: 0; background: #FFFFFF; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: var(--ink); text-decoration: none; }
-a:hover { color: var(--red); }
-img { display: block; }
-
-.container { max-width: 1120px; margin: 0 auto; padding-left: clamp(20px, 4vw, 32px); padding-right: clamp(20px, 4vw, 32px); }
-h1 { font-family: var(--serif); font-style: italic; font-weight: 400; margin: 0; color: var(--ink); }
-
-@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-.thanks-anim { animation: fade-up 550ms var(--ease) both; }
-.thanks-anim.d1 { animation-delay: 90ms; }
-.thanks-anim.d2 { animation-delay: 180ms; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-
-.topbar { height: 4px; background: var(--red); }
-.header-wrap { background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--line); }
-.header { display: flex; align-items: center; justify-content: center; padding-top: clamp(10px, 2vw, 14px); padding-bottom: clamp(10px, 2vw, 14px); }
-.header img { height: clamp(46px, 7vw, 72px); }
-
-.thanks { min-height: calc(100vh - 90px); display: flex; align-items: center; }
-.thanks-inner { padding-top: clamp(64px, 10vw, 96px); padding-bottom: clamp(64px, 10vw, 96px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; max-width: 560px; margin: 0 auto; }
-.success-badge { width: 64px; height: 64px; border-radius: 999px; border: 1px solid #607E46; color: #607E46; display: flex; align-items: center; justify-content: center; font-size: 28px; }
-.thanks h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.2; }
-.thanks p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--grey-1); }
-.thanks-note { font-size: 14px; color: var(--grey-2); }
-.btn-secondary { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--red); padding-bottom: 2px; }
-.btn-secondary:hover { color: var(--red); }
-
-.footer { background: var(--wash); border-top: 1px solid var(--line); }
-.footer-inner { padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: center; }
-.footer-inner span { font-size: 12px; color: var(--grey-2); }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/minikurz/styl.css?v=1">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MW3Z5PJH" height="0" width="0" style="display: none; visibility: hidden"></iframe></noscript>
-
-<div class="topbar"></div>
-<div class="header-wrap">
-  <header class="container header">
-    <a href="/" aria-label="Investiční minikurz — domů"><img src="assets/logo/swisslife-select.svg" alt="Swiss Life Select"></a>
-  </header>
-</div>
-
-<section class="thanks">
-  <div class="container thanks-inner">
-    <div class="success-badge thanks-anim">✓</div>
-    <h1 class="thanks-anim d1">Děkujeme za přihlášení</h1>
-    <p class="thanks-anim d2">Právě jsme vám odeslali uvítací e-mail s plánem celého kurzu. První díl vám přijde už zítra. Pokud e-mail nevidíte, zkontrolujte prosím složku hromadné pošty nebo spam.</p>
-    <p class="thanks-note thanks-anim d2">Z odběru se můžete kdykoliv odhlásit jedním kliknutím v patičce e-mailu.</p>
-    <a class="btn-secondary thanks-anim d2" href="/">← Zpět na úvodní stránku</a>
+<header class="head"><div class="wrap"><a href="/" aria-label="Investiční minikurz, domů"><img src="assets/minikurz/img/logo.svg" alt="Swiss Life Select"></a></div></header>
+<main>
+  <section class="hero hero-thanks">
+    <picture class="scene">
+      <source media="(max-width: 899px)" srcset="assets/minikurz/img/uvod-mobil.jpg">
+      <img src="assets/minikurz/img/uvod.jpg" alt="">
+    </picture>
+    <div class="wrap hero-copy">
+      <h1>Hotovo, zítra ráno začínáme</h1>
+      <p class="lead">Uvítací e-mail s&nbsp;plánem kurzu už je na cestě. Když ho neuvidíte, zkontrolujte složku Hromadné nebo Spam.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="quiz" id="quiz" hidden>
+      <section data-key="zkusenosti">
+        <div class="quiz-head"><h2 tabindex="-1">Kde s&nbsp;investováním začínáte?</h2><span>1 ze 2</span></div>
+        <div class="tiles">
+          <button type="button" data-value="Minimální zkušenosti">Úplně od nuly</button>
+          <button type="button" data-value="Fondy (ETF, OPF, apod.)">Mám fondy</button>
+          <button type="button" data-value="Investiční nemovitosti">Už mám investiční byt</button>
+          <button type="button" data-value="Pokročilé nástroje (FKI, burza CP, apod.)">Investuju ve velkém</button>
+        </div>
+      </section>
+      <section data-key="cil" hidden>
+        <div class="quiz-head"><h2 tabindex="-1">Co vás teď láká nejvíc?</h2><span>2 ze 2</span></div>
+        <div class="tiles">
+          <button type="button" data-value="Investice do nemovitostí">Byt na pronájem</button>
+          <button type="button" data-value="Standardní fondy">Fondy</button>
+          <button type="button" data-value="Pokročilé investiční nástroje">Pokročilejší investice</button>
+          <button type="button" data-value="Konzultace s profesionálem">Osobní konzultace</button>
+        </div>
+      </section>
+      <section class="quiz-done" hidden><h2 tabindex="-1">Díky, máme to</h2><p>Vaše odpovědi nám pomůžou kurz vylepšovat a&nbsp;lépe vám poradit.</p></section>
+    </div>
+    <p class="after" id="quiz-note" hidden>Dvě klepnutí nám pomůžou kurz vylepšovat a&nbsp;lépe vám poradit. Kurz vám přijde i&nbsp;bez odpovědí.</p>
   </div>
-</section>
+</main>
+<script>
+/* Klepnutí = odpověď a rovnou další otázka. Odpověď se hned ukládá přes doplnit.php. */
+(function () {
+  var steps = document.querySelectorAll('#quiz > section'), busy = false;
+  var lead = null;
+  try { lead = JSON.parse(sessionStorage.getItem('minikurz-lead')); } catch (e) {}
+  /* Bez čerstvé přihlášky není ke komu odpovědi uložit, otázky zůstanou skryté. */
+  if (!lead || !lead.token) return;
+  document.getElementById('quiz').hidden = document.getElementById('quiz-note').hidden = false;
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <span>© 2026 Swiss Life Select a. s. Všechna práva vyhrazena.</span>
-  </div>
-</footer>
+  /* Druhé odeslání nese obě odpovědi a čeká na první, ať se nepředběhnou. */
+  var queue = Promise.resolve();
+  function save(key, value) {
+    lead[key] = value;
+    var body = new URLSearchParams(lead);
+    queue = queue.then(function () { return fetch('doplnit.php', { method: 'POST', body: body, keepalive: true }); }).catch(function () {});
+  }
+  document.getElementById('quiz').addEventListener('click', function (e) {
+    var b = e.target.closest('.tiles button');
+    if (!b || busy) return;
+    busy = true;
+    b.classList.add('picked');
+    save(b.closest('section').dataset.key, b.dataset.value);
+    setTimeout(function () {
+      var i = Array.prototype.indexOf.call(steps, b.closest('section'));
+      steps[i].hidden = true;
+      steps[i + 1].hidden = false;
+      steps[i + 1].querySelector('h2').focus({ preventScroll: true });
+      if (i + 2 === steps.length) {
+        document.getElementById('quiz-note').hidden = true;
+        try { sessionStorage.removeItem('minikurz-lead'); } catch (e) {}
+      }
+      busy = false;
+    }, 220);
+  });
+})();
+</script>
 </body>
 </html>

@@ -9,6 +9,11 @@ investování do nemovitostí. Hostováno na Wedosu, nahráváno přes FTP.
 - `subscribe.php` — zpracuje formulář, přihlásí kontakt do Ecomailu (spustí
   minikurz) a zapíše lead do pracovní tabulky `sls_minikurz_leady_pracovni`
   (`MINIKURZ_SHEET_WEBHOOK`, skript v `../apps-script/minikurz-leady.gs`)
+- `dekujeme.html` + `doplnit.php` — děkovací stránka se dvěma otázkami.
+  Každá odpověď se hned doplní ke kontaktu v Ecomailu a do řádku v tabulce,
+  minikurz se znovu nespouští. Doplnit může jen ten, kdo se právě přihlásil
+  (podpis ze `subscribe.php`).
+- `assets/minikurz/` — styly a obrázky hlavní a děkovací stránky
 - `ecomail-config.example.php` — vzor konfigurace; zkopírovat na serveru
   do `ecomail-config.php` a doplnit reálný API klíč
 - `assets/`, `fonts/`, `infografiky/` — statická media

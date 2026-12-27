@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 
-function respond(int $status, bool $success, string $message = '') {
+function respond(int $status, bool $success, string $message = '', array $extra = []) {
     http_response_code($status);
-    echo json_encode(['success' => $success, 'message' => $message], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['success' => $success, 'message' => $message] + $extra, JSON_UNESCAPED_UNICODE);
     exit;
 }
 
@@ -54,16 +54,20 @@ $payload = [
         'surname' => $surname,
         'phone' => $phone,
         'tags' => $tags,
-        'custom_fields' => [
-            'ZKUSENOSTI' => $zkusenosti,
-            'CIL' => $cil,
-            'CASTKA' => $castka,
-        ],
     ],
     'trigger_autoresponders' => true,
     'update_existing' => true,
     'resubscribe' => false,
 ];
+
+// Odpovědi chodí až z děkovací stránky (doplnit.php). Prázdné se neposílají,
+// jinak by u známého kontaktu přepsaly to, co už o něm víme.
+$customFields = array_filter([
+    'ZKUSENOSTI' => $zkusenosti,
+    'CIL' => $cil,
+    'CASTKA' => $castka,
+], 'strlen');
+if ($customFields) $payload['subscriber_data']['custom_fields'] = $customFields;
 
 $ch = curl_init('https://api2.ecomailapp.cz/lists/' . rawurlencode((string) ECOMAIL_LIST_ID) . '/subscribe');
 curl_setopt_array($ch, [
@@ -80,7 +84,6 @@ curl_setopt_array($ch, [
 $response = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $curlError = curl_error($ch);
-curl_close($ch);
 
 $ecomailOk = $response !== false && $httpCode >= 200 && $httpCode < 300;
 if (!$ecomailOk) {
@@ -115,7 +118,6 @@ if (defined('MINIKURZ_SHEET_WEBHOOK') && (string) MINIKURZ_SHEET_WEBHOOK !== '')
     ]);
     $sheetResponse = curl_exec($ch);
     $sheetCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
     $sheetData = is_string($sheetResponse) ? json_decode($sheetResponse, true) : null;
     $sheetOk = $sheetCode >= 200 && $sheetCode < 300 && is_array($sheetData) && !empty($sheetData['ok']);
     if (!$sheetOk) {
@@ -124,6 +126,7 @@ if (defined('MINIKURZ_SHEET_WEBHOOK') && (string) MINIKURZ_SHEET_WEBHOOK !== '')
 }
 
 if ($ecomailOk || $sheetOk) {
-    respond(200, true);
+    // Podpis pro doplnit.php: odpovědi může doplnit jen ten, kdo se právě přihlásil.
+    respond(200, true, '', ['token' => hash_hmac('sha256', strtolower($email) . '|' . $phone, (string) ECOMAIL_API_KEY)]);
 }
 respond(502, false, 'Přihlášení se nepodařilo uložit. Zkuste to prosím znovu, nebo nám napište.');
