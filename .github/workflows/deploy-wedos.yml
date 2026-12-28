@@ -22,13 +22,7 @@ jobs:
       SFTP_USER: ${{ secrets.VEDOS_SFTP_USER }}
       SFTP_DIR: /www
       # Otisk serveru z administrace VEDOS: SHA256:G6oE5MpLDMdTPKVMsWbvQBeOqDLT3Xw7qkoEOYM85iY
-      SFTP_HOST_KEY: "sftp.vedos.hosting sftp.vedos.hosting:22 SSH-2.0-SSHPiper
-sftp.vedos.hosting:22 SSH-2.0-SSHPiper
-sftp.vedos.hosting:22 SSH-2.0-SSHPiper
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2gP22QWdAvtCzhQKjUCZqq0PCFU/8gly82I4DxosoB
-sftp.vedos.hosting:22 SSH-2.0-SSHPiper
-sftp.vedos.hosting:22 SSH-2.0-SSHPiper
-sftp.vedos.hosting:22 SSH-2.0-SSHPiper"
+      SFTP_HOST_KEY: "sftp.vedos.hosting ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2gP22QWdAvtCzhQKjUCZqq0PCFU/8gly82I4DxosoB"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
