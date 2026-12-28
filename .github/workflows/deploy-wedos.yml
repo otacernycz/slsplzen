@@ -1,4 +1,4 @@
-name: Deploy web to Wedos (FTP)
+name: Deploy web to VEDOS (SFTP)
 
 on:
   push:
@@ -8,23 +8,47 @@ on:
       - "web/**"
   workflow_dispatch:
 
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SFTP_HOST: sftp.vedos.hosting
+      SFTP_PORT: "22"
+      SFTP_USER: ${{ secrets.VEDOS_SFTP_USER }}
+      SFTP_DIR: /www
+      # Otisk serveru z administrace VEDOS: SHA256:G6oE5MpLDMdTPKVMsWbvQBeOqDLT3Xw7qkoEOYM85iY
+      SFTP_HOST_KEY: "sftp.vedos.hosting sftp.vedos.hosting:22 SSH-2.0-SSHPiper
+sftp.vedos.hosting:22 SSH-2.0-SSHPiper
+sftp.vedos.hosting:22 SSH-2.0-SSHPiper
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2gP22QWdAvtCzhQKjUCZqq0PCFU/8gly82I4DxosoB
+sftp.vedos.hosting:22 SSH-2.0-SSHPiper
+sftp.vedos.hosting:22 SSH-2.0-SSHPiper
+sftp.vedos.hosting:22 SSH-2.0-SSHPiper"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Upload web/ to Wedos via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.WEDOS_FTP_HOST }}
-          username: ${{ secrets.WEDOS_FTP_USER }}
-          password: ${{ secrets.WEDOS_FTP_PASSWORD }}
-          local-dir: ./web/
-          server-dir: ./www/
-          exclude: |
-            **/README.md
-            **/ecomail-config.php
-            **/.git*
-            **/.git*/**
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Prepare SSH key
+        env:
+          VEDOS_SSH_KEY: ${{ secrets.VEDOS_SSH_KEY }}
+        run: |
+          if [ -z "$VEDOS_SSH_KEY" ]; then
+            echo "::error::Chybí secret VEDOS_SSH_KEY."
+            exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          (umask 077; printf '%s\n' "$VEDOS_SSH_KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$SFTP_HOST_KEY" > ~/.ssh/known_hosts
+
+      # Nejdřív kontrola, že jsme ve správné složce a web má přístupy k Ecomailu.
+      # Na serveru se nic nemaže, soubory se jen nahrávají a přepisují.
+      - name: Upload web/ via SFTP
+        run: bash .github/scripts/deploy-sftp.sh ./web
