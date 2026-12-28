@@ -45,7 +45,7 @@ a { color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1p
 
 /* Úvod: ilustrace přes celou šířku, formulář ji dole překrývá */
 .hero { position: relative; overflow: hidden; background: #E3ECFD; }
-.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 77%; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 84%; }
 /* Výška úvodu se počítá z okna, aby pod ním zbylo místo na formulář i s tlačítkem.
    228px = hlavička + část karty pod obrázkem + okraj. --bar je lišta cookies. */
 .bar-on { --bar: 68px; }
@@ -67,6 +67,8 @@ figcaption { font-size: 14px; line-height: 20px; }
 .help { font-size: 15px; line-height: 22px; }
 .err { color: var(--red-dark); font-size: 15px; line-height: 22px; font-weight: 600; }
 .err:empty { display: none; }
+.err:not(:empty) { transition: opacity 160ms var(--out), transform 160ms var(--out); }
+@starting-style { .err:not(:empty) { opacity: 0; transform: translateY(-4px); } }
 .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 22px; cursor: pointer; }
 .consent input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--red); }
 
@@ -77,13 +79,23 @@ figcaption { font-size: 14px; line-height: 20px; }
 .days h3 { font-size: 22px; }
 
 /* Infografiky */
-.samples { background: var(--wash); }
+.samples { background: #E3ECFD; overflow: hidden; }
 .intro { max-width: 640px; }
 .intro p { margin-top: 16px; }
-.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
-.shot { margin: 0; }
-.shot img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
-.shot figcaption { margin-top: 14px; color: var(--ink); font-weight: 600; font-size: 20px; line-height: 28px; }
+.fan { margin-top: 56px; }
+.fan ul { display: flex; justify-content: center; margin: 0; padding: 0 0 24px; list-style: none; }
+.fan li { flex: none; width: min(262px, 21.6vw); margin-inline: -8px; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); transition: transform 700ms var(--out); }
+.fan li:nth-child(1) { --r: -7deg; --y: 30px; --cx: 200%; }
+.fan li:nth-child(2) { --r: -3.5deg; --y: 8px; --cx: 100%; z-index: 1; }
+.fan li:nth-child(3) { z-index: 2; }
+.fan li:nth-child(4) { --r: 3.5deg; --y: 8px; --cx: -100%; z-index: 1; }
+.fan li:nth-child(5) { --r: 7deg; --y: 30px; --cx: -200%; }
+.fan.closed li { transform: translate(var(--cx, 0), 12px) rotate(0deg); }
+.fan svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; box-shadow: 0 14px 32px -10px rgba(20, 40, 90, .32); transition: transform 200ms var(--out); }
+.fan .t { font: 400 24px var(--serif); letter-spacing: -.02em; }
+.fan .l { font: 600 17px var(--font); }
+@media (hover: hover) and (pointer: fine) { .fan li:hover svg { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .fan li, .fan svg { transition: none; } .fan li:hover svg { transform: none; } }
 
 /* Tým */
 .team { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
@@ -100,6 +112,12 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: ''; flex: none; width: 10px; height: 10px; margin-right: 6px; border: solid var(--red); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 200ms var(--out); }
 details[open] summary::after { transform: rotate(225deg); }
 details p { padding-bottom: 24px; max-width: 38em; }
+/* Odpověď se plynule otevře; kde to prohlížeč neumí, otevře se hned. */
+@supports selector(::details-content) and (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; opacity: 0; overflow: clip; transition: height 160ms var(--out), opacity 160ms var(--out), content-visibility 160ms allow-discrete; }
+  details[open]::details-content { height: auto; opacity: 1; transition-duration: 220ms; }
+}
 
 /* Závěr a patička */
 .last { background: var(--red); }
@@ -116,7 +134,8 @@ details p { padding-bottom: 24px; max-width: 38em; }
 
 /* Cookies a mobilní lišta */
 .cookies { position: fixed; inset: auto 0 0; z-index: 20; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 20px rgba(0,0,0,.08); }
-.cookies[hidden] { display: none; }
+.cookies { transition: transform 200ms var(--out), opacity 200ms var(--out), display 200ms allow-discrete; }
+.cookies[hidden] { display: none; transform: translateY(100%); pointer-events: none; }
 .cookies .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 12px; font-size: 15px; line-height: 22px; }
 .cookies .acts { display: flex; gap: 8px; }
 .sticky { display: none; }
@@ -125,6 +144,7 @@ details p { padding-bottom: 24px; max-width: 38em; }
 .quiz[hidden] { display: none; }
 .hero-thanks .hero-copy { min-height: clamp(300px, 100svh - 270px, max(440px, 37vw)); }
 .hero-thanks h1 { max-width: 9em; }
+@media (min-width: 900px) { .hero-thanks .scene img { object-position: right 80%; } }
 .quiz { position: relative; z-index: 2; margin-top: -56px; padding: 28px; min-height: 172px; background: #fff; border-radius: 8px; box-shadow: 0 20px 50px -12px rgba(20, 40, 90, .28); }
 .quiz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .quiz-head span { flex: none; font-size: 15px; line-height: 22px; }
@@ -137,12 +157,14 @@ details p { padding-bottom: 24px; max-width: 38em; }
 @media (hover: hover) and (pointer: fine) { .tiles button:not(.picked):hover { background: #E3ECFD; border-color: #8FA9DC; } }
 .quiz > section:not([hidden]) { opacity: 1; transform: none; transition: opacity 220ms var(--out), transform 220ms var(--out); }
 @starting-style { .quiz > section:not([hidden]) { opacity: 0; transform: translateX(16px); } }
+.quiz-done .check { display: block; width: 44px; height: 44px; margin-bottom: 12px; transition: opacity 300ms var(--out) 80ms, transform 300ms var(--out) 80ms; }
+@starting-style { .quiz-done:not([hidden]) .check { opacity: 0; transform: scale(0.9); } }
 .quiz-done p { margin-top: 8px; }
 
 @media (max-width: 899px) {
   .team, .faq { grid-template-columns: 1fr; }
   .hero-copy { min-height: 0; padding-block: 24px 0; display: block; }
-  .scene img { position: static; height: auto; max-height: 460px; object-position: 50% 80%; -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); }
+  .scene img { position: static; height: auto; max-height: 460px; object-position: 50% 80%; -webkit-mask-image: linear-gradient(transparent, #000 12%); mask-image: linear-gradient(transparent, #000 12%); }
   .scene { display: block; }
   .hero .lead { max-width: 34em; }
   .hero { display: flex; flex-direction: column-reverse; }
@@ -166,7 +188,7 @@ details p { padding-bottom: 24px; max-width: 38em; }
     .hero .lead { margin-top: 12px; font-size: 18px; line-height: 26px; }
   .hero-copy { padding-top: 20px; }
   .hero h1 { font-size: clamp(24px, 7.4vw, 30px); line-height: 1.2; }
-  .scene img { max-height: 200px; object-position: 50% 25%; }
+  .scene img { max-height: 215px; object-position: 50% 0; }
   .hero:not(.hero-thanks) .scene { margin-top: -28px; }
   .hero:not(.hero-thanks) .lead { max-width: 210px; }
   .panel { margin-top: -56px; padding: 16px; }
@@ -177,7 +199,8 @@ details p { padding-bottom: 24px; max-width: 38em; }
   .quiz h2 { font-size: 21px; line-height: 28px; }
   .tiles { gap: 8px; margin-top: 16px; }
   .form > .btn { order: 9; margin-top: 4px; min-height: 52px; }
-  .shots { grid-template-columns: 1fr; gap: 32px; }
+  .fan { margin-top: 40px; }
+  .fan li { width: 200px; margin-inline: -52px; }
   .cookies .wrap { flex-direction: column; align-items: stretch; gap: 8px; }
   .cookies .acts .btn { flex: 1; }
   .last .btn { width: 100%; }
@@ -191,4 +214,9 @@ details p { padding-bottom: 24px; max-width: 38em; }
   html { scroll-behavior: auto; }
   .btn, .tiles button, .quiz > section:not([hidden]), .sticky, summary::after { transition: none; }
   .btn:active, .tiles button:active { transform: none; }
+  .cookies[hidden] { transform: none; opacity: 0; }
+  details::details-content, details[open]::details-content { transition: none; }
+  @starting-style {
+    .err:not(:empty), .quiz-done:not([hidden]) .check { transform: none; }
+  }
 }
